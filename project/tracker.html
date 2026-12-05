@@ -30,8 +30,44 @@
     </nav>
   </header>
   <main>
-    <h1>Training Tracker</h1>
+    <h1>Safety Training Tracker</h1>
+    <p>Log completed workplace safety training sessions below to keep your compliance records up to date.</p>
 
+    <section class="tracker-form-section">
+      <h2>Log Completed Training</h2>
+      <form id="training-form">
+        <div class="form-group">
+          <label for="employee-name">Employee Name</label>
+          <input type="text" id="employee-name" name="employeeName" required>
+        </div>
+        <div class="form-group">
+          <label for="training-topic">Training Topic</label>
+          <select id="training-topic" name="trainingTopic" required>
+            <option value="" disabled selected>Select a training topic...</option>
+            <option value="Hazard Communication">Hazard Communication</option>
+            <option value="Forklift Safety">Forklift Safety</option>
+            <option value="Emergency Preparedness">Emergency Preparedness</option>
+            <option value="Lockout/Tagout (LOTO)">Lockout/Tagout (LOTO)</option>
+            <option value="Personal Protective Equipment (PPE)">Personal Protective Equipment (PPE)</option>
+            <option value="Fire Extinguisher & Evacuation">Fire Extinguisher & Evacuation</option> 
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="completion-date">Completion Date</label>
+          <input type="date" id="completion-date" name="completionDate" required>
+        </div>
+        <div class="form-group">
+          <label for="additional-notes">Additional Notes</label>
+          <textarea id="additional-notes" name="additionalNotes" rows="3" placeholder="Optional Notes, trainer name, or certificate details..."></textarea>
+        </div>
+        <button type="submit" class="cta-button">Save Record</button>
+      </form>
+    </section>
+
+    <section class="saved-records-section">
+      <h2>Saved Training Records</h2>
+      <div id="records-container" class="topics-grid"></div>
+    </section>
 
   </main>
   <footer class="footer">

@@ -6,9 +6,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Workplace Safety References | WDD 131</title>
   <meta name="description"
-    content=" ">
+    content="Citations and links to OSHA workplace safety standards, including Hazard Communication, Forklift Safety, and Emergency Preparedness.">
   <meta name="author" content="Mary A. Monterroso">
   <link rel="stylesheet" href="styles/project.css">
+  <script src="scripts/main.js" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -18,10 +19,44 @@
 
 <body>
   <header>
-    <h1>></h1>
+    <span>Workplace Safety Training Hub</span>
+
+    <button id="menu" type="button" aria-label="Toggle navigation" aria-expanded="false"
+      aria-controls="primary-navigation"></button>
+
+    <nav id="primary-navigation">
+      <a href="index.html">Home</a>
+      <a href="training.html">Training</a>
+      <a href="tracker.html">Tracker</a>
+    </nav>
   </header>
   <main>
+    <h1>References</h1>
+    <p>The safety information used across this site are sourced rom the following standards:</p>
 
+    <ul>
+      <li>
+        <strong>Hazard Communication:</strong>
+        <p>Occupational Safety and Health Administration (OSHA). Hazard Communication Standard (29 CFR 1910.1200). U.S.
+          Department
+          of Labor.</p> 
+        <p>Available at: <a href="https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1200" target="_blank" rel="noopener noreferrer">OSHA Hazard Communication Standard</a></p>
+      </li>
+      <li>
+        <strong>Forklift Safety (Powered Industrial Trucks):</strong>
+        <p>Occupational Safety and Health Administration (OSHA). Powered Industrial Trucks Standard (29 CFR 1910.178). U.S.
+        Department of Labor.</p>
+        <p>Available at: <a href="https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.178" target="_blank" rel="noopener noreferrer">OSHA Powered Industrial Trucks</a>
+        </p>
+      </li>
+      <li>
+        <strong>Emergency Preparedness:</strong>
+        <p>Occupational Safety and Health Administration (OSHA). Emergency Action Plans Standard (29 CFR 1910.38). U.S. Department
+        of Labor.</p>
+        <p>Available at: <a href="https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.38" target="_blank" rel="noopener noreferrer">OSHA Emergency Preparedness and Response</a>
+        </p>
+      </li>
+    </ul>
   </main>
   <footer class="footer">
     <p>© <span id="currentyear"></span> | Mary A. Monterroso | Utah</p>

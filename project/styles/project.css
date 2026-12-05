@@ -4,6 +4,7 @@
   --background-color: #F8FAFC;
   --white: #ffffff;
   --text-color:#1F2937;
+  --hover: rgba(255, 255, 255, 0.15);
   --heading-font: "Merriweather", Georgia, serif;
   --body-font: "Roboto", Arial, sans-serif;
 }
@@ -22,9 +23,77 @@ body {
   line-height: 1.5;
 }
 
+header {
+  background-color: var(--primary-color);
+  color: var(--white);
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 1rem;
+}
+
+header > span {
+  font-family: var(--heading-font);
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+#menu {
+  background-color: transparent;
+  color: var(--white);
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+#menu::before {
+  content: "☰";
+}
+
+#menu.open::before {
+  content: "X";
+}
+
+nav {
+  display: none;
+  width: 100%;
+  flex-direction: column;
+}
+
+nav.open {
+  display: flex;
+}
+
+nav a {
+  color: var(--white);
+  text-decoration: none;
+  padding: 0.75rem 1rem;
+  text-align: center;
+  border-bottom: 3px solid transparent;
+}
+
+nav a:hover {
+  background-color: var(--text-color);
+  border-left: 2px solid var(--accent-color);
+  border-bottom: 3px solid transparent;
+}
+
+nav a[aria-current="page"] {
+  font-weight: bold;
+  border-bottom: 3px dashed var(--accent-color);
+}
+
+.hero img {
+  width: 100%;
+  height: auto;
+}
+
 h1, h2, h3 {
   font-family: var(--heading-font);
   color: var(--primary-color);
+  margin-bottom: 1rem;
 }
 
 main {
@@ -32,3 +101,208 @@ main {
   margin: 0 auto;
   padding: 1rem;
 }
+
+
+.topics-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin: 1.5rem 0 2.5rem;
+}
+
+.topic-card {
+  background-color: var(--white);
+  color: var(--text-color);
+  border: 1px solid #d1d5db;
+  border-top: 4px solid var(--primary-color);
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+
+.topic-card img {
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 1rem;
+}
+
+.topic-card h3, .tracker-cta h2 {
+  margin-bottom: 0.5rem;
+}
+
+.tracker-cta p {
+  margin-bottom: 1rem;
+}
+
+.cta-button {
+  display: inline-block;
+  background-color: var(--primary-color);
+  color: var(--white);
+  text-decoration: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  font-weight: 700;
+  border-bottom: 3px solid var(--accent-color);
+}
+
+.cta-button:hover {
+  background-color: var(--accent-color);
+  color: var(--text-color);
+}
+
+@media screen and (min-width: 768px) {
+  #menu {
+    display: none;
+  }
+
+  nav {
+    display: flex;
+    flex-direction: row;
+    width: auto;
+  }
+
+  header {
+    flex-wrap: nowrap;
+  }
+
+  .topics-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.footer {
+  background-color: var(--primary-color);
+  color: var(--white);
+  padding: 1.5rem 1rem;
+  text-align: center;
+  margin-top: 2rem;
+}
+
+.footer p {
+  margin: 0.5rem 0;
+  line-height: 1.5rem;
+}
+
+.references-button {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 0.5rem 1rem;
+  color: var(--white);
+  border: 2px solid var(--accent-color);
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.references-button:hover {
+  background-color: var(--hover);
+  border-color: var(--white);
+}
+
+/* Training page - Filter Controls */
+
+.filter-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 2rem;
+}
+
+.filter-btn {
+  padding: 1.2rem;
+  background-color: var(--white);
+  color: var(--primary-color);
+  border: 2px solid var(--primary-color);
+  border-radius: 6px;
+  font-family: var(--body-font);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.filter-btn:hover {
+  background-color: var(--primary-color);
+  color: var(--white);
+}
+
+.filter-btn.active {
+  background-color: var(--primary-color);
+  color: var(--white);
+  border-bottom: 4px solid var(--accent-color);
+}
+
+
+/* Tracker Form Section */
+
+.tracker-form-section {
+  background-color: var(--white);
+  border: 1px solid #d1d5db;
+  border-top: 4px solid var(--primary-color);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin: 1.5rem 0 2.5rem;
+  max-width: 600px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.25rem;
+}
+
+.form-group label {
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+  color: var(--text-color);
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  font-family: var(--body-font);
+  font-size: 1rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #9ca3af;
+  border-radius: 6px;
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--accent-color);
+  border-color: var(--primary-color);
+  background-color: var(--white);
+}
+
+/* Make <button class="cta-button"> match <a class="cta-button"> */
+
+button.cta-button {
+  border: none;
+  border-bottom: 3px solid var(--accent-color);
+  font-family: var(--body-font);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* Delete Button inside Saved Record Cards */
+
+.delete-btn {
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  background-color: #b91c1c;
+  color: var(--white);
+  border: none;
+  border-radius: 5px;
+  font-family: var(--body-font);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  background-color: #991b1b;
+}
+

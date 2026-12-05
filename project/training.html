@@ -33,9 +33,17 @@
     </nav>
   </header>
   <main>
-    <h1>Training Topics</h1>
+    <h1>Workplace Safety Training Library</h1>
+    <p>Explore safety modules and operational standards. Select a category below to filter training topics.</p>
 
+    <div class="filter-controls">
+      <button type="button" class="filter-btn" data-category="all">All Topics</button>
+      <button type="button" class="filter-btn" data-category="hazard">Hazard & Chemical</button>
+      <button type="button" class="filter-btn" data-category="equipment">Equipment & Machinery</button>
+      <button type="button" class="filter-btn" data-category="emergency">Emergency Response</button>
+    </div>
 
+    <div id="training-container" class="topics-grid"></div>
   </main>
   <footer class="footer">
     <p>© <span id="currentyear"></span> | Mary A. Monterroso | WDD 131 <a class="references-button"
