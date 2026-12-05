@@ -56,17 +56,19 @@ const trainingTopics = [
 ];
 const container = document.querySelector("#training-container");
 const filterButtons = document.querySelectorAll(".filter-btn");
+
 function displayTopics(topicsList) {
   container.innerHTML = "";
+
   topicsList.forEach((topic) => {
     const card = document.createElement("article");
     card.classList.add("topic-card");
     card.innerHTML = `
-<img src="${topic.image}" alt="${topic.alt}" width="80" height="80" loading="lazy">
-<h3>${topic.title}</h3>
-<p><strong>Estimated Time:</strong> ${topic.duration}</p>
-<p>${topic.description}</p>
-   `;
+      <img src="${topic.image}" alt="${topic.alt}" width="80" height="80" loading="lazy">
+      <h3>${topic.title}</h3>
+      <p><strong>Estimated Time:</strong> ${topic.duration}</p>
+      <p>${topic.description}</p>
+    `;
     container.appendChild(card);
   });
 }
